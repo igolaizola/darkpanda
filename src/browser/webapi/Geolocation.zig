@@ -58,8 +58,8 @@ pub fn watchPosition(self: *const Geolocation, success: js.Function.Temp, error_
 pub fn clearWatch(_: *const Geolocation, _: u32) void {}
 
 pub const GeolocationCoordinates = struct {
-    _latitude: f64 = 48.8584,
-    _longitude: f64 = 2.2945,
+    _latitude: f64 = 40.7532,
+    _longitude: f64 = -73.9822,
     _altitude: ?f64 = null,
     _accuracy: f64 = 100.0,
     _altitudeAccuracy: ?f64 = null,
@@ -73,8 +73,8 @@ pub const GeolocationCoordinates = struct {
             pub const prototype_chain = bridge.prototypeChain();
             pub var class_id: bridge.ClassId = undefined;
         };
-        pub const latitude = bridge.property(@as(f64, 48.8584), .{ .template = false, .readonly = true });
-        pub const longitude = bridge.property(@as(f64, 2.2945), .{ .template = false, .readonly = true });
+        pub const latitude = bridge.property(@as(f64, 40.7532), .{ .template = false, .readonly = true });
+        pub const longitude = bridge.property(@as(f64, -73.9822), .{ .template = false, .readonly = true });
         pub const altitude = bridge.property(null, .{ .template = false, .readonly = true });
         pub const accuracy = bridge.property(@as(f64, 100.0), .{ .template = false, .readonly = true });
         pub const altitudeAccuracy = bridge.property(null, .{ .template = false, .readonly = true });

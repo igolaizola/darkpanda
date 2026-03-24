@@ -93,8 +93,8 @@
 <script id=geolocation>
   testing.async(async (restore) => {
     navigator.geolocation.getCurrentPosition((pos) => {
-      testing.expectEqual(48.8584, pos.coords.latitude);
-      testing.expectEqual(2.2945, pos.coords.longitude);
+      testing.expectEqual(40.7532, pos.coords.latitude);
+      testing.expectEqual(-73.9822, pos.coords.longitude);
       testing.expectEqual(100, pos.coords.accuracy);
       testing.expectEqual(true, pos.timestamp > 0);
       restore();
