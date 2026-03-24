@@ -27,6 +27,7 @@ const Page = @import("../Page.zig");
 const PluginArray = @import("PluginArray.zig");
 const Permissions = @import("Permissions.zig");
 const StorageManager = @import("StorageManager.zig");
+const BatteryManager = @import("BatteryManager.zig");
 
 const Navigator = @This();
 _pad: bool = false,
@@ -72,8 +73,8 @@ pub fn getStorage(self: *Navigator) *StorageManager {
 }
 
 pub fn getBattery(_: *const Navigator, page: *Page) !js.Promise {
-    log.info(.not_implemented, "navigator.getBattery", .{});
-    return page.js.local.?.rejectErrorPromise(.{ .dom_exception = .{ .err = error.NotSupported } });
+    const bat = try page._factory.create(BatteryManager{});
+    return page.js.local.?.resolvePromise(bat);
 }
 
 pub fn registerProtocolHandler(_: *const Navigator, scheme: []const u8, url: [:0]const u8, page: *const Page) !void {

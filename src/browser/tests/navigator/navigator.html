@@ -57,14 +57,12 @@
 
 <script id=getBattery>
   testing.async(async (restore) => {
-    const p = navigator.getBattery();
-    try {
-      await p;
-      testing.fail('getBattery should reject');
-    } catch (err) {
-      restore();
-      testing.expectEqual('NotSupportedError', err.name);
-    }
+    const bm = await navigator.getBattery();
+    testing.expectEqual(true, bm.charging);
+    testing.expectEqual(0, bm.chargingTime);
+    testing.expectEqual(Infinity, bm.dischargingTime);
+    testing.expectEqual(1.0, bm.level);
+    restore();
   });
 </script>
 
