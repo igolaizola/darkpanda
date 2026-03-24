@@ -28,12 +28,16 @@ const PluginArray = @import("PluginArray.zig");
 const Permissions = @import("Permissions.zig");
 const StorageManager = @import("StorageManager.zig");
 const BatteryManager = @import("BatteryManager.zig");
+const Clipboard = @import("Clipboard.zig");
+const NetworkInformation = @import("NetworkInformation.zig");
 
 const Navigator = @This();
 _pad: bool = false,
 _plugins: PluginArray = .{},
 _permissions: Permissions = .{},
 _storage: StorageManager = .{},
+_clipboard: Clipboard = .{},
+_connection: NetworkInformation = .{},
 
 pub const init: Navigator = .{};
 
@@ -72,6 +76,14 @@ pub fn getStorage(self: *Navigator) *StorageManager {
     return &self._storage;
 }
 
+pub fn getClipboard(self: *Navigator) *Clipboard {
+    return &self._clipboard;
+}
+
+pub fn getConnection(self: *Navigator) *NetworkInformation {
+    return &self._connection;
+}
+
 pub fn getBattery(_: *const Navigator, page: *Page) !js.Promise {
     const bat = try page._factory.create(BatteryManager{});
     return page.js.local.?.resolvePromise(bat);
@@ -84,6 +96,10 @@ pub fn registerProtocolHandler(_: *const Navigator, scheme: []const u8, url: [:0
 pub fn unregisterProtocolHandler(_: *const Navigator, scheme: []const u8, url: [:0]const u8, page: *const Page) !void {
     try validateProtocolHandlerScheme(scheme);
     try validateProtocolHandlerURL(url, page);
+}
+
+pub fn vibrate(_: *const Navigator, _: js.Value) bool {
+    return false;
 }
 
 fn validateProtocolHandlerScheme(scheme: []const u8) !void {
@@ -168,18 +184,22 @@ pub const JsApi = struct {
     pub const hardwareConcurrency = bridge.property(4, .{ .template = false });
     pub const deviceMemory = bridge.property(@as(f64, 8.0), .{ .template = false });
     pub const maxTouchPoints = bridge.property(0, .{ .template = false });
+    pub const pdfViewerEnabled = bridge.property(true, .{ .template = false });
     pub const vendor = bridge.property("", .{ .template = false });
     pub const product = bridge.property("Gecko", .{ .template = false });
     pub const webdriver = bridge.property(false, .{ .template = false });
     pub const plugins = bridge.accessor(Navigator.getPlugins, null, .{});
     pub const doNotTrack = bridge.property(null, .{ .template = false });
     pub const globalPrivacyControl = bridge.property(true, .{ .template = false });
+    pub const clipboard = bridge.accessor(Navigator.getClipboard, null, .{});
+    pub const connection = bridge.accessor(Navigator.getConnection, null, .{});
     pub const registerProtocolHandler = bridge.function(Navigator.registerProtocolHandler, .{ .dom_exception = true });
     pub const unregisterProtocolHandler = bridge.function(Navigator.unregisterProtocolHandler, .{ .dom_exception = true });
 
     // Methods
     pub const javaEnabled = bridge.function(Navigator.javaEnabled, .{});
     pub const getBattery = bridge.function(Navigator.getBattery, .{});
+    pub const vibrate = bridge.function(Navigator.vibrate, .{});
     pub const permissions = bridge.accessor(Navigator.getPermissions, null, .{});
     pub const storage = bridge.accessor(Navigator.getStorage, null, .{});
 };

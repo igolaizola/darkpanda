@@ -725,6 +725,8 @@ pub const JsApis = flattenTypes(&.{
     @import("../webapi/Crypto.zig"),
     @import("../webapi/Permissions.zig"),
     @import("../webapi/BatteryManager.zig"),
+    @import("../webapi/Clipboard.zig"),
+    @import("../webapi/NetworkInformation.zig"),
     @import("../webapi/StorageManager.zig"),
     @import("../webapi/CSS.zig"),
     @import("../webapi/css/CSSRule.zig"),

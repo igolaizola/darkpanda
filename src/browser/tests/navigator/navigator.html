@@ -66,3 +66,27 @@
   });
 </script>
 
+<script id=connection>
+  testing.expectEqual(10, navigator.connection.downlink);
+  testing.expectEqual('4g', navigator.connection.effectiveType);
+  testing.expectEqual(50, navigator.connection.rtt);
+  testing.expectEqual(false, navigator.connection.saveData);
+</script>
+
+<script id=clipboard>
+  testing.async(async (restore) => {
+    const text = await navigator.clipboard.readText();
+    testing.expectEqual('', text);
+    await navigator.clipboard.writeText('foo');
+    restore();
+  });
+</script>
+
+<script id=vibrate>
+  testing.expectEqual(false, navigator.vibrate(100));
+</script>
+
+<script id=pdfViewerEnabled>
+  testing.expectEqual(true, navigator.pdfViewerEnabled);
+</script>
+
