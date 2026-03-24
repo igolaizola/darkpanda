@@ -102,3 +102,35 @@
   });
 </script>
 
+<script id=sendBeacon>
+  testing.expectEqual(true, navigator.sendBeacon('/log', 'data'));
+</script>
+
+<script id=mediaDevices>
+  testing.async(async (restore) => {
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    testing.expectEqual(0, devices.length);
+    try {
+      await navigator.mediaDevices.getUserMedia({video: true});
+      testing.fail('getUserMedia should fail');
+    } catch (err) {
+      testing.expectEqual('NotFoundError', err.name);
+    }
+    restore();
+  });
+</script>
+
+<script id=serviceWorker>
+  testing.async(async (restore) => {
+    const regs = await navigator.serviceWorker.getRegistrations();
+    testing.expectEqual(0, regs.length);
+    try {
+      await navigator.serviceWorker.register('/sw.js');
+      testing.fail('register should fail');
+    } catch (err) {
+      testing.expectEqual('NotSupportedError', err.name);
+    }
+    restore();
+  });
+</script>
+

@@ -31,6 +31,8 @@ const BatteryManager = @import("BatteryManager.zig");
 const Clipboard = @import("Clipboard.zig");
 const NetworkInformation = @import("NetworkInformation.zig");
 const Geolocation = @import("Geolocation.zig");
+const MediaDevices = @import("MediaDevices.zig");
+const ServiceWorkerContainer = @import("ServiceWorkerContainer.zig");
 
 const Navigator = @This();
 _pad: bool = false,
@@ -40,6 +42,8 @@ _storage: StorageManager = .{},
 _clipboard: Clipboard = .{},
 _connection: NetworkInformation = .{},
 _geolocation: Geolocation = .{},
+_mediaDevices: MediaDevices = .{},
+_serviceWorker: ServiceWorkerContainer = .{},
 
 pub const init: Navigator = .{};
 
@@ -90,6 +94,14 @@ pub fn getGeolocation(self: *Navigator) *Geolocation {
     return &self._geolocation;
 }
 
+pub fn getMediaDevices(self: *Navigator) *MediaDevices {
+    return &self._mediaDevices;
+}
+
+pub fn getServiceWorker(self: *Navigator) *ServiceWorkerContainer {
+    return &self._serviceWorker;
+}
+
 pub fn getBattery(_: *const Navigator, page: *Page) !js.Promise {
     const bat = try page._factory.create(BatteryManager{});
     return page.js.local.?.resolvePromise(bat);
@@ -102,6 +114,10 @@ pub fn registerProtocolHandler(_: *const Navigator, scheme: []const u8, url: [:0
 pub fn unregisterProtocolHandler(_: *const Navigator, scheme: []const u8, url: [:0]const u8, page: *const Page) !void {
     try validateProtocolHandlerScheme(scheme);
     try validateProtocolHandlerURL(url, page);
+}
+
+pub fn sendBeacon(_: *const Navigator, _: []const u8, _: ?js.Value) bool {
+    return true;
 }
 
 pub fn vibrate(_: *const Navigator, _: js.Value) bool {
@@ -200,12 +216,15 @@ pub const JsApi = struct {
     pub const clipboard = bridge.accessor(Navigator.getClipboard, null, .{});
     pub const connection = bridge.accessor(Navigator.getConnection, null, .{});
     pub const geolocation = bridge.accessor(Navigator.getGeolocation, null, .{});
+    pub const mediaDevices = bridge.accessor(Navigator.getMediaDevices, null, .{});
+    pub const serviceWorker = bridge.accessor(Navigator.getServiceWorker, null, .{});
     pub const registerProtocolHandler = bridge.function(Navigator.registerProtocolHandler, .{ .dom_exception = true });
     pub const unregisterProtocolHandler = bridge.function(Navigator.unregisterProtocolHandler, .{ .dom_exception = true });
 
     // Methods
     pub const javaEnabled = bridge.function(Navigator.javaEnabled, .{});
     pub const getBattery = bridge.function(Navigator.getBattery, .{});
+    pub const sendBeacon = bridge.function(Navigator.sendBeacon, .{});
     pub const vibrate = bridge.function(Navigator.vibrate, .{});
     pub const permissions = bridge.accessor(Navigator.getPermissions, null, .{});
     pub const storage = bridge.accessor(Navigator.getStorage, null, .{});
