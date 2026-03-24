@@ -30,6 +30,7 @@ const StorageManager = @import("StorageManager.zig");
 const BatteryManager = @import("BatteryManager.zig");
 const Clipboard = @import("Clipboard.zig");
 const NetworkInformation = @import("NetworkInformation.zig");
+const Geolocation = @import("Geolocation.zig");
 
 const Navigator = @This();
 _pad: bool = false,
@@ -38,6 +39,7 @@ _permissions: Permissions = .{},
 _storage: StorageManager = .{},
 _clipboard: Clipboard = .{},
 _connection: NetworkInformation = .{},
+_geolocation: Geolocation = .{},
 
 pub const init: Navigator = .{};
 
@@ -82,6 +84,10 @@ pub fn getClipboard(self: *Navigator) *Clipboard {
 
 pub fn getConnection(self: *Navigator) *NetworkInformation {
     return &self._connection;
+}
+
+pub fn getGeolocation(self: *Navigator) *Geolocation {
+    return &self._geolocation;
 }
 
 pub fn getBattery(_: *const Navigator, page: *Page) !js.Promise {
@@ -193,6 +199,7 @@ pub const JsApi = struct {
     pub const globalPrivacyControl = bridge.property(true, .{ .template = false });
     pub const clipboard = bridge.accessor(Navigator.getClipboard, null, .{});
     pub const connection = bridge.accessor(Navigator.getConnection, null, .{});
+    pub const geolocation = bridge.accessor(Navigator.getGeolocation, null, .{});
     pub const registerProtocolHandler = bridge.function(Navigator.registerProtocolHandler, .{ .dom_exception = true });
     pub const unregisterProtocolHandler = bridge.function(Navigator.unregisterProtocolHandler, .{ .dom_exception = true });
 

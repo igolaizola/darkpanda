@@ -90,3 +90,15 @@
   testing.expectEqual(true, navigator.pdfViewerEnabled);
 </script>
 
+<script id=geolocation>
+  testing.async(async (restore) => {
+    navigator.geolocation.getCurrentPosition((pos) => {
+      testing.expectEqual(48.8584, pos.coords.latitude);
+      testing.expectEqual(2.2945, pos.coords.longitude);
+      testing.expectEqual(100, pos.coords.accuracy);
+      testing.expectEqual(true, pos.timestamp > 0);
+      restore();
+    });
+  });
+</script>
+
